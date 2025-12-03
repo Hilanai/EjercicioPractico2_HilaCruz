@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: content">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2 class="text-center mb-4">Registro</h2>
+        @{/register}
+            <div class="mb-3"><label>Nombre</label><input type="text" th:field="*{nombre}" class="form-control"/></div>
+            <div class="mb-3"><label>Apellido</label><input type="text" th:field="*{apellido}" class="form-control"/></div>
+            <div class="mb-3"><label>Email</label><input type="email" th:field="*{email}" class="form-control"/></div>
+            <div class="mb-3"><label>Password</label><input type="password" th:field="*{password}" class="form-control"/></div>
+            <button type="submit" class="btn btn-success w-100">Registrarme</button>
+        </form>
+        <div class="text-center mt-3">@{/login}Volver a Login</a></div>
+    </div>
+</div>

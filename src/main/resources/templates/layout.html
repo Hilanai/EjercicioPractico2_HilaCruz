@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title} ?: 'Plataforma Académica'">Plataforma Académica</title>
+    https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css
+    @{/css/styles.css}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        @{/}Plataforma Académica</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item" sec:authorize="isAnonymous()">@{/login}Login</a></li>
+                <li class="nav-item" sec:authorize="isAnonymous()">@{/register}Registro</a></li>
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    #
+                        Bienvenido <span sec:authentication="name"></span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li sec:authorize="hasRole('ADMIN')">@{/admin/home}Área Admin</a></li>
+                        <li sec:authorize="hasRole('PROFESOR')">@{/profesor/home}Área Profesor</a></li>
+                        <li sec:authorize="hasRole('ESTUDIANTE')">@{/estudiante/home}Área Estudiante</a></li>
+                        <li>@{/logout}Cerrar sesión</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container mt-4">
+    <div th:insert="${content}"></div>
+</div>
+https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js</script>
+</body>
+</html>
